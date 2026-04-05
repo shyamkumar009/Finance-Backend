@@ -71,7 +71,13 @@ const updateTransaction = async (id, data, userId) => {
     throw new AppError('You do not have permission to update this transaction.', 403);
   }
 
-  Object.assign(transaction, data);
+  // Only update provided fields
+  Object.keys(data).forEach(key => {
+    if (data[key] !== undefined) {
+      transaction[key] = data[key];
+    }
+  });
+
   await transaction.save();
   return transaction;
 };
